@@ -30,8 +30,13 @@ def _get_turso():
     global _turso_client
     if _turso_client is None:
         import libsql_client
+        # Use the HTTP transport (more reliable on serverless than WebSocket):
+        # libsql:// -> https:// makes libsql-client talk hrana-over-HTTP.
+        url = TURSO_URL
+        if url.startswith("libsql://"):
+            url = "https://" + url[len("libsql://"):]
         _turso_client = libsql_client.create_client_sync(
-            url=TURSO_URL, auth_token=TURSO_TOKEN
+            url=url, auth_token=TURSO_TOKEN
         )
     return _turso_client
 
