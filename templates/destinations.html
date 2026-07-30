@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Destinations — Wanderlust{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <h1>Explore Destinations</h1>
+    <p>{{ items|length }} amazing place{{ '' if items|length == 1 else 's' }} waiting for you.</p>
+    <form class="page-search" action="{{ url_for('destinations') }}" method="get">
+        <input type="text" name="q" value="{{ q }}" placeholder="Search destinations...">
+        <button type="submit">Search</button>
+    </form>
+</section>
+
+<section class="section">
+    <div class="filter-bar">
+        <a href="{{ url_for('destinations') }}" class="chip {{ 'active' if not active }}">All</a>
+        {% for c in categories %}
+        <a href="{{ url_for('destinations', category=c['name']) }}"
+           class="chip {{ 'active' if active == c['name'] }}">{{ c['icon'] }} {{ c['name'] }}</a>
+        {% endfor %}
+    </div>
+
+    {% if items %}
+    <div class="card-grid">
+        {% for d in items %}
+        <article class="card reveal" data-tilt data-tilt-max="8" style="--d: {{ loop.index0 * 0.04 }}s">
+            <div class="card-img">
+                <img src="{{ url_for('static', filename='images/' + d['image']) }}" alt="{{ d['name'] }}"
+                     onerror="this.src='{{ url_for('static', filename='images/placeholder.jpg') }}'">
+                <span class="card-badge">{{ d['category'] }}</span>
+            </div>
+            <div class="card-body">
+                <div class="card-top">
+                    <h3>{{ d['name'] }}</h3>
+                    <span class="rating">★ {{ d['rating'] }}</span>
+                </div>
+                <p class="card-loc">📍 {{ d['location'] }}</p>
+                <p class="card-desc">{{ d['short_description'] }}</p>
+                <div class="card-foot">
+                    <span class="price">₹{{ '{:,}'.format(d['price']) }}</span>
+                    <a href="{{ url_for('detail', slug=d['slug']) }}" class="btn btn-sm">View Details</a>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty">
+        <h3>No destinations found 😕</h3>
+        <p>Try a different search or category.</p>
+        <a href="{{ url_for('destinations') }}" class="btn btn-outline">Reset</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ hotel['name'] }} — Wanderlust{% endblock %}
+
+{% block content %}
+<section class="detail-hero" style="background-image:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.6)), url('{{ url_for('static', filename='images/' + hotel['image']) }}')">
+    <div class="detail-hero-content">
+        <span class="card-badge">📍 {{ hotel['city'] }}</span>
+        <h1>{{ hotel['name'] }}</h1>
+        <p>{{ hotel['location'] }} &nbsp;•&nbsp; ★ {{ hotel['rating'] }}</p>
+    </div>
+</section>
+
+<section class="section detail-grid">
+    <div class="detail-main">
+        <h2>About the Hotel</h2>
+        <p class="lead">{{ hotel['description'] }}</p>
+
+        <h2 class="mt">Amenities</h2>
+        <div class="amenity-grid">
+            {% for a in amenities %}
+            <span class="amenity">✔ {{ a }}</span>
+            {% endfor %}
+        </div>
+
+        <div class="info-cards">
+            <div class="info-card"><span>💰 Per Night</span><strong>₹{{ '{:,}'.format(hotel['price_per_night']) }}</strong></div>
+            <div class="info-card"><span>⭐ Rating</span><strong>{{ hotel['rating'] }} / 5</strong></div>
+            <div class="info-card"><span>📍 City</span><strong>{{ hotel['city'] }}</strong></div>
+        </div>
+    </div>
+
+    <aside class="booking-box">
+        <h3>Book a Room</h3>
+        <p class="price-big">₹{{ '{:,}'.format(hotel['price_per_night']) }} <small>/ night</small></p>
+        <form method="post" action="{{ url_for('hotel_detail', slug=hotel['slug']) }}">
+            <label>Full Name
+                <input type="text" name="name" required value="{{ current_user.name or '' }}">
+            </label>
+            <label>Email
+                <input type="email" name="email" required placeholder="you@email.com">
+            </label>
+            <div class="two-col">
+                <label>Check-in
+                    <input type="date" name="checkin" required>
+                </label>
+                <label>Check-out
+                    <input type="date" name="checkout" required>
+                </label>
+            </div>
+            <div class="two-col">
+                <label>Guests
+                    <input type="number" name="guests" min="1" value="2">
+                </label>
+                <label>Rooms
+                    <input type="number" name="rooms" min="1" value="1">
+                </label>
+            </div>
+            <button type="submit" class="btn btn-full">Request Booking</button>
+        </form>
+    </aside>
+</section>
+{% endblock %}

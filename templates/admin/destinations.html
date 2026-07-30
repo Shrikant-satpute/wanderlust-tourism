@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Manage Destinations — Admin{% endblock %}
+
+{% block content %}
+<section class="page-head admin-head">
+    <h1>🗺️ Manage Destinations</h1>
+    <p>{{ items|length }} destinations.</p>
+</section>
+
+<section class="section">
+    <div class="admin-bar">
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline btn-sm">← Dashboard</a>
+        <a href="{{ url_for('admin_destination_new') }}" class="btn btn-sm">+ Add Destination</a>
+    </div>
+
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr><th>#</th><th>Name</th><th>Category</th><th>Location</th><th>Price</th><th>Featured</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                {% for d in items %}
+                <tr>
+                    <td>{{ d['id'] }}</td>
+                    <td>{{ d['name'] }}</td>
+                    <td>{{ d['category'] }}</td>
+                    <td>{{ d['location'] }}</td>
+                    <td>₹{{ '{:,}'.format(d['price']) }}</td>
+                    <td>{{ '★' if d['featured'] else '—' }}</td>
+                    <td class="row-actions">
+                        <a href="{{ url_for('admin_destination_edit', dest_id=d['id']) }}" class="btn-mini">Edit</a>
+                        <form method="post" action="{{ url_for('admin_destination_delete', dest_id=d['id']) }}"
+                              onsubmit="return confirm('Delete {{ d['name'] }}?');" style="display:inline">
+                            <button type="submit" class="btn-mini btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

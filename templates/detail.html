@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}{{ dest['name'] }} — Wanderlust{% endblock %}
+
+{% block content %}
+<section class="detail-hero" style="background-image:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.55)), url('{{ url_for('static', filename='images/' + dest['image']) }}')">
+    <div class="detail-hero-content">
+        <span class="card-badge">{{ dest['category'] }}</span>
+        <h1>{{ dest['name'] }}</h1>
+        <p>📍 {{ dest['location'] }} &nbsp;•&nbsp; ★ {{ dest['rating'] }} &nbsp;•&nbsp; ⏱ {{ dest['duration'] }}</p>
+    </div>
+</section>
+
+<section class="section detail-grid">
+    <div class="detail-main">
+        <h2>About this trip</h2>
+        <p class="lead">{{ dest['short_description'] }}</p>
+        <p>{{ dest['long_description'] }}</p>
+
+        <div class="info-cards">
+            <div class="info-card"><span>💰 Price</span><strong>₹{{ '{:,}'.format(dest['price']) }}</strong></div>
+            <div class="info-card"><span>⏱ Duration</span><strong>{{ dest['duration'] }}</strong></div>
+            <div class="info-card"><span>⭐ Rating</span><strong>{{ dest['rating'] }} / 5</strong></div>
+            <div class="info-card"><span>🏷 Category</span><strong>{{ dest['category'] }}</strong></div>
+        </div>
+
+        {% if related %}
+        <h2 class="mt">You may also like</h2>
+        <div class="card-grid">
+            {% for d in related %}
+            <article class="card">
+                <div class="card-img">
+                    <img src="{{ url_for('static', filename='images/' + d['image']) }}" alt="{{ d['name'] }}"
+                         onerror="this.src='{{ url_for('static', filename='images/placeholder.jpg') }}'">
+                    <span class="card-badge">{{ d['category'] }}</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-top">
+                        <h3>{{ d['name'] }}</h3>
+                        <span class="rating">★ {{ d['rating'] }}</span>
+                    </div>
+                    <p class="card-loc">📍 {{ d['location'] }}</p>
+                    <div class="card-foot">
+                        <span class="price">₹{{ '{:,}'.format(d['price']) }}</span>
+                        <a href="{{ url_for('detail', slug=d['slug']) }}" class="btn btn-sm">View</a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <aside class="booking-box">
+        <h3>Book / Enquire</h3>
+        <p class="price-big">₹{{ '{:,}'.format(dest['price']) }} <small>/ person</small></p>
+        <form action="{{ url_for('detail', slug=dest['slug']) }}" method="post">
+            <label>Full Name
+                <input type="text" name="name" required value="{{ current_user.name or '' }}" placeholder="Your name">
+            </label>
+            <label>Email
+                <input type="email" name="email" required placeholder="you@email.com">
+            </label>
+            <label>Phone
+                <input type="tel" name="phone" placeholder="+91 ...">
+            </label>
+            <div class="two-col">
+                <label>Travel Date
+                    <input type="date" name="travel_date">
+                </label>
+                <label>Guests
+                    <input type="number" name="guests" min="1" value="2">
+                </label>
+            </div>
+            <label>Message
+                <textarea name="message" rows="3" placeholder="Any special requests?"></textarea>
+            </label>
+            <button type="submit" class="btn btn-full">Submit Enquiry</button>
+        </form>
+    </aside>
+</section>
+{% endblock %}

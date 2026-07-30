@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — Wanderlust{% endblock %}
+
+{% block content %}
+<section class="page-head admin-head">
+    <h1>⚙ Admin Dashboard</h1>
+    <p>Manage destinations, packages and view activity.</p>
+</section>
+
+<section class="section">
+    <div class="stat-grid">
+        <div class="stat-card reveal"><span class="stat-num" data-count="{{ stats.destinations }}">0</span><span>Destinations</span></div>
+        <div class="stat-card reveal"><span class="stat-num" data-count="{{ stats.packages }}">0</span><span>Packages</span></div>
+        <div class="stat-card reveal"><span class="stat-num" data-count="{{ stats.hotels }}">0</span><span>Hotels</span></div>
+        <div class="stat-card reveal"><span class="stat-num" data-count="{{ stats.users }}">0</span><span>Users</span></div>
+        <div class="stat-card reveal"><span class="stat-num" data-count="{{ stats.bookings }}">0</span><span>Trip Bookings</span></div>
+        <div class="stat-card reveal"><span class="stat-num" data-count="{{ stats.hotel_bookings }}">0</span><span>Hotel Bookings</span></div>
+        <div class="stat-card reveal"><span class="stat-num" data-count="{{ stats.messages }}">0</span><span>Messages</span></div>
+    </div>
+
+    <div class="admin-actions">
+        <a href="{{ url_for('admin_destinations') }}" class="admin-tile reveal">
+            <span class="admin-icon">🗺️</span>
+            <h3>Manage Destinations</h3>
+            <p>Add, edit or delete tourist places.</p>
+        </a>
+        <a href="{{ url_for('admin_packages') }}" class="admin-tile reveal">
+            <span class="admin-icon">📦</span>
+            <h3>Manage Packages</h3>
+            <p>Add, edit or delete travel packages.</p>
+        </a>
+    </div>
+</section>
+{% endblock %}

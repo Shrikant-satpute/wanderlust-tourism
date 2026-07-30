@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Login — Wanderlust{% endblock %}
+
+{% block content %}
+<section class="auth-wrap">
+    <div class="auth-card reveal">
+        <div class="auth-side">
+            <h2>Welcome Back 👋</h2>
+            <p>Log in to explore India's best destinations, packages and hotels.</p>
+            <ul class="auth-perks">
+                <li>🗺️ Browse 15+ destinations</li>
+                <li>📦 Curated travel packages</li>
+                <li>🏨 Book luxury hotels</li>
+            </ul>
+        </div>
+        <div class="auth-form">
+            <h3>Login</h3>
+            <form method="post" action="{{ url_for('login') }}{% if request.args.get('next') %}?next={{ request.args.get('next') }}{% endif %}">
+                <label>Email
+                    <input type="email" name="email" required placeholder="you@email.com" autofocus>
+                </label>
+                <label>Password
+                    <input type="password" name="password" required placeholder="••••••••">
+                </label>
+                <button type="submit" class="btn btn-full">Login</button>
+            </form>
+            <p class="auth-alt">New here? <a href="{{ url_for('signup') }}">Create an account</a></p>
+            <p class="auth-hint">Demo admin — <strong>admin@wanderlust.com</strong> / <strong>admin123</strong></p>
+        </div>
+    </div>
+</section>
+{% endblock %}

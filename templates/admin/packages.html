@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Manage Packages — Admin{% endblock %}
+
+{% block content %}
+<section class="page-head admin-head">
+    <h1>📦 Manage Packages</h1>
+    <p>{{ items|length }} packages.</p>
+</section>
+
+<section class="section">
+    <div class="admin-bar">
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline btn-sm">← Dashboard</a>
+        <a href="{{ url_for('admin_package_new') }}" class="btn btn-sm">+ Add Package</a>
+    </div>
+
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr><th>#</th><th>Name</th><th>Route</th><th>Duration</th><th>Price</th><th>Featured</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                {% for p in items %}
+                <tr>
+                    <td>{{ p['id'] }}</td>
+                    <td>{{ p['name'] }}</td>
+                    <td>{{ p['route'] }}</td>
+                    <td>{{ p['duration'] }}</td>
+                    <td>₹{{ '{:,}'.format(p['price']) }}</td>
+                    <td>{{ '★' if p['featured'] else '—' }}</td>
+                    <td class="row-actions">
+                        <a href="{{ url_for('admin_package_edit', pkg_id=p['id']) }}" class="btn-mini">Edit</a>
+                        <form method="post" action="{{ url_for('admin_package_delete', pkg_id=p['id']) }}"
+                              onsubmit="return confirm('Delete {{ p['name'] }}?');" style="display:inline">
+                            <button type="submit" class="btn-mini btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

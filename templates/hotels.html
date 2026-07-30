@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Hotels — Wanderlust{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <h1>Hotel Booking</h1>
+    <p>Handpicked luxury stays across India — {{ items|length }} hotel{{ '' if items|length == 1 else 's' }}.</p>
+</section>
+
+<section class="section">
+    <div class="filter-bar">
+        <a href="{{ url_for('hotels') }}" class="chip {{ 'active' if not active }}">All Cities</a>
+        {% for c in cities %}
+        <a href="{{ url_for('hotels', city=c['city']) }}" class="chip {{ 'active' if active == c['city'] }}">📍 {{ c['city'] }}</a>
+        {% endfor %}
+    </div>
+
+    <div class="card-grid">
+        {% for h in items %}
+        <article class="card reveal" data-tilt data-tilt-max="8" style="--d: {{ loop.index0 * 0.05 }}s">
+            <div class="card-img">
+                <img src="{{ url_for('static', filename='images/' + h['image']) }}" alt="{{ h['name'] }}"
+                     onerror="this.src='{{ url_for('static', filename='images/placeholder.jpg') }}'">
+                <span class="card-badge">📍 {{ h['city'] }}</span>
+            </div>
+            <div class="card-body">
+                <div class="card-top">
+                    <h3>{{ h['name'] }}</h3>
+                    <span class="rating">★ {{ h['rating'] }}</span>
+                </div>
+                <p class="card-loc">{{ h['location'] }}</p>
+                <p class="card-desc">{{ h['description'] }}</p>
+                <div class="card-foot">
+                    <span class="price">₹{{ '{:,}'.format(h['price_per_night']) }} <small>/ night</small></span>
+                    <a href="{{ url_for('hotel_detail', slug=h['slug']) }}" class="btn btn-sm">Book Now</a>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

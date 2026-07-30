@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Wanderlust — Explore Incredible India{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <canvas id="globe"></canvas>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <p class="hero-kicker">🇮🇳 Incredible India Awaits</p>
+        <h1>Discover Your Next <span>Adventure</span></h1>
+        <p class="hero-sub">From the snowy Himalayas to sun-kissed beaches — explore India's most breathtaking destinations, curated packages and luxury stays.</p>
+        <form class="hero-search" action="{{ url_for('destinations') }}" method="get">
+            <input type="text" name="q" placeholder="Search a place, e.g. Goa, Jaipur, Manali...">
+            <button type="submit">Explore</button>
+        </form>
+        <div class="hero-stats">
+            <span><strong data-count="{{ total }}">0</strong>+ Destinations</span>
+            <span><strong data-count="10000">0</strong>+ Happy Travellers</span>
+            <span><strong data-count="500">0</strong>+ Trips Booked</span>
+        </div>
+    </div>
+    <div class="scroll-hint">↓ Scroll to explore</div>
+</section>
+
+<section class="section">
+    <div class="section-head reveal">
+        <span class="eyebrow">Find your vibe</span>
+        <h2>Browse by Category</h2>
+        <p>Find the trip that matches your mood.</p>
+    </div>
+    <div class="category-grid">
+        {% for c in categories %}
+        <a href="{{ url_for('destinations', category=c['name']) }}" class="category-card reveal" style="--d: {{ loop.index0 * 0.06 }}s">
+            <span class="category-icon">{{ c['icon'] }}</span>
+            <span>{{ c['name'] }}</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="section-head reveal">
+        <span class="eyebrow">Most loved</span>
+        <h2>Featured Destinations</h2>
+        <p>Our travellers' favourite escapes across India.</p>
+    </div>
+    <div class="card-grid">
+        {% for d in featured %}
+        <article class="card reveal" data-tilt data-tilt-max="8" data-tilt-glare data-tilt-max-glare="0.2" style="--d: {{ loop.index0 * 0.05 }}s">
+            <div class="card-img">
+                <img src="{{ url_for('static', filename='images/' + d['image']) }}" alt="{{ d['name'] }}"
+                     onerror="this.src='{{ url_for('static', filename='images/placeholder.jpg') }}'">
+                <span class="card-badge">{{ d['category'] }}</span>
+            </div>
+            <div class="card-body">
+                <div class="card-top">
+                    <h3>{{ d['name'] }}</h3>
+                    <span class="rating">★ {{ d['rating'] }}</span>
+                </div>
+                <p class="card-loc">📍 {{ d['location'] }}</p>
+                <p class="card-desc">{{ d['short_description'] }}</p>
+                <div class="card-foot">
+                    <span class="price">₹{{ '{:,}'.format(d['price']) }}</span>
+                    <a href="{{ url_for('detail', slug=d['slug']) }}" class="btn btn-sm">View Details</a>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    <div class="center">
+        <a href="{{ url_for('destinations') }}" class="btn btn-outline">View All Destinations →</a>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-head reveal">
+        <span class="eyebrow">Ready-made trips</span>
+        <h2>Popular Travel Packages</h2>
+        <p>All-inclusive tours, thoughtfully planned for you.</p>
+    </div>
+    <div class="card-grid">
+        {% for p in packages %}
+        <article class="card reveal" data-tilt data-tilt-max="8" style="--d: {{ loop.index0 * 0.06 }}s">
+            <div class="card-img">
+                <img src="{{ url_for('static', filename='images/' + p['image']) }}" alt="{{ p['name'] }}"
+                     onerror="this.src='{{ url_for('static', filename='images/placeholder.jpg') }}'">
+                <span class="card-badge">{{ p['duration'] }}</span>
+            </div>
+            <div class="card-body">
+                <div class="card-top">
+                    <h3>{{ p['name'] }}</h3>
+                    <span class="rating">★ {{ p['rating'] }}</span>
+                </div>
+                <p class="card-loc">🧭 {{ p['route'] }}</p>
+                <p class="card-desc">{{ p['description'] }}</p>
+                <div class="card-foot">
+                    <span class="price">₹{{ '{:,}'.format(p['price']) }}</span>
+                    <a href="{{ url_for('package_detail', slug=p['slug']) }}" class="btn btn-sm">View Package</a>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    <div class="center">
+        <a href="{{ url_for('packages') }}" class="btn btn-outline">See All Packages →</a>
+    </div>
+</section>
+
+{% if not current_user.id %}
+<section class="cta reveal">
+    <div class="cta-inner">
+        <h2>Start Your Journey Today</h2>
+        <p>Create a free account to unlock destinations, packages and hotel bookings.</p>
+        <a href="{{ url_for('signup') }}" class="btn btn-light">Sign Up Free</a>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

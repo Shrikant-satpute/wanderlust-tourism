@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Contact — Wanderlust{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <h1>Get in Touch</h1>
+    <p>Questions about a trip? Send us a message and we'll reply soon.</p>
+</section>
+
+<section class="section contact-grid">
+    <div class="contact-info">
+        <div class="info-card"><span>📧 Email</span><strong>hello@wanderlust.com</strong></div>
+        <div class="info-card"><span>📞 Phone</span><strong>+91 98765 43210</strong></div>
+        <div class="info-card"><span>📍 Office</span><strong>MG Road, Pune, India</strong></div>
+        <div class="info-card"><span>🕑 Hours</span><strong>Mon–Sat, 9am–7pm</strong></div>
+    </div>
+
+    <form class="contact-form" action="{{ url_for('contact') }}" method="post">
+        <label>Full Name
+            <input type="text" name="name" required placeholder="Your name">
+        </label>
+        <label>Email
+            <input type="email" name="email" required placeholder="you@email.com">
+        </label>
+        <label>Subject
+            <input type="text" name="subject" placeholder="How can we help?">
+        </label>
+        <label>Message
+            <textarea name="body" rows="5" required placeholder="Write your message..."></textarea>
+        </label>
+        <button type="submit" class="btn btn-full">Send Message</button>
+    </form>
+</section>
+{% endblock %}

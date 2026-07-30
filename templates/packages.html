@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Travel Packages — Wanderlust{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <h1>Travel Packages</h1>
+    <p>All-inclusive tours across India — {{ items|length }} handcrafted itineraries.</p>
+</section>
+
+<section class="section">
+    <div class="card-grid">
+        {% for p in items %}
+        <article class="card reveal" data-tilt data-tilt-max="8" style="--d: {{ loop.index0 * 0.05 }}s">
+            <div class="card-img">
+                <img src="{{ url_for('static', filename='images/' + p['image']) }}" alt="{{ p['name'] }}"
+                     onerror="this.src='{{ url_for('static', filename='images/placeholder.jpg') }}'">
+                <span class="card-badge">{{ p['duration'] }}</span>
+                {% if p['featured'] %}<span class="card-flag">★ Popular</span>{% endif %}
+            </div>
+            <div class="card-body">
+                <div class="card-top">
+                    <h3>{{ p['name'] }}</h3>
+                    <span class="rating">★ {{ p['rating'] }}</span>
+                </div>
+                <p class="card-loc">🧭 {{ p['route'] }}</p>
+                <p class="card-desc">{{ p['description'] }}</p>
+                <div class="card-foot">
+                    <span class="price">₹{{ '{:,}'.format(p['price']) }} <small>/ person</small></span>
+                    <a href="{{ url_for('package_detail', slug=p['slug']) }}" class="btn btn-sm">View Package</a>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}My Bookings — Wanderlust{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <h1>My Bookings</h1>
+    <p>All your trip enquiries and hotel requests in one place.</p>
+</section>
+
+<section class="section">
+    <h2 class="sub-title">🧳 Trip & Package Enquiries</h2>
+    {% if trips %}
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr><th>#</th><th>Trip</th><th>Name</th><th>Email</th><th>Phone</th><th>Date</th><th>Guests</th><th>Submitted</th></tr>
+            </thead>
+            <tbody>
+                {% for r in trips %}
+                <tr>
+                    <td>{{ r['id'] }}</td>
+                    <td>{{ r['dest_name'] or (r['message'][:28] if r['message'] else '—') }}</td>
+                    <td>{{ r['name'] }}</td>
+                    <td>{{ r['email'] }}</td>
+                    <td>{{ r['phone'] or '—' }}</td>
+                    <td>{{ r['travel_date'] or '—' }}</td>
+                    <td>{{ r['guests'] }}</td>
+                    <td>{{ r['created_at'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty small"><p>No trip enquiries yet. <a href="{{ url_for('destinations') }}">Browse destinations →</a></p></div>
+    {% endif %}
+
+    <h2 class="sub-title mt">🏨 Hotel Requests</h2>
+    {% if stays %}
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr><th>#</th><th>Hotel</th><th>Name</th><th>Check-in</th><th>Check-out</th><th>Guests</th><th>Rooms</th><th>Submitted</th></tr>
+            </thead>
+            <tbody>
+                {% for r in stays %}
+                <tr>
+                    <td>{{ r['id'] }}</td>
+                    <td>{{ r['hotel_name'] or '—' }}</td>
+                    <td>{{ r['name'] }}</td>
+                    <td>{{ r['checkin'] or '—' }}</td>
+                    <td>{{ r['checkout'] or '—' }}</td>
+                    <td>{{ r['guests'] }}</td>
+                    <td>{{ r['rooms'] }}</td>
+                    <td>{{ r['created_at'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty small"><p>No hotel requests yet. <a href="{{ url_for('hotels') }}">Browse hotels →</a></p></div>
+    {% endif %}
+</section>
+{% endblock %}

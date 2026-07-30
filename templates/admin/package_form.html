@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if pkg else 'Add' }} Package — Admin{% endblock %}
+
+{% block content %}
+<section class="page-head admin-head">
+    <h1>{{ 'Edit' if pkg else 'Add' }} Package</h1>
+</section>
+
+<section class="section narrow">
+    <form method="post" class="admin-form">
+        <label>Name
+            <input type="text" name="name" required value="{{ pkg['name'] if pkg else '' }}">
+        </label>
+        <label>Route
+            <input type="text" name="route" required value="{{ pkg['route'] if pkg else '' }}" placeholder="Delhi → Agra → Jaipur">
+        </label>
+        <div class="two-col">
+            <label>Price (₹)
+                <input type="number" name="price" min="0" value="{{ pkg['price'] if pkg else 35000 }}">
+            </label>
+            <label>Duration
+                <input type="text" name="duration" value="{{ pkg['duration'] if pkg else '6 Days / 5 Nights' }}">
+            </label>
+        </div>
+        <div class="two-col">
+            <label>Rating
+                <input type="number" name="rating" step="0.1" min="0" max="5" value="{{ pkg['rating'] if pkg else 4.6 }}">
+            </label>
+            <label>Image filename
+                <input type="text" name="image" value="{{ pkg['image'] if pkg else 'placeholder.jpg' }}" placeholder="e.g. pkg-goa.jpg">
+            </label>
+        </div>
+        <label>Description
+            <input type="text" name="description" value="{{ pkg['description'] if pkg else '' }}">
+        </label>
+        <label>Highlights (separate with | )
+            <textarea name="highlights" rows="3" placeholder="Taj Mahal|Amber Fort|Luxury hotels">{{ pkg['highlights'] if pkg else '' }}</textarea>
+        </label>
+        <label class="checkbox">
+            <input type="checkbox" name="featured" {{ 'checked' if pkg and pkg['featured'] }}> Show as featured on home page
+        </label>
+        <div class="admin-bar">
+            <a href="{{ url_for('admin_packages') }}" class="btn btn-outline btn-sm">Cancel</a>
+            <button type="submit" class="btn">{{ 'Save Changes' if pkg else 'Add Package' }}</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}{{ pkg['name'] }} — Wanderlust{% endblock %}
+
+{% block content %}
+<section class="detail-hero" style="background-image:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.6)), url('{{ url_for('static', filename='images/' + pkg['image']) }}')">
+    <div class="detail-hero-content">
+        <span class="card-badge">{{ pkg['duration'] }}</span>
+        <h1>{{ pkg['name'] }}</h1>
+        <p>🧭 {{ pkg['route'] }} &nbsp;•&nbsp; ★ {{ pkg['rating'] }}</p>
+    </div>
+</section>
+
+<section class="section detail-grid">
+    <div class="detail-main">
+        <h2>Package Overview</h2>
+        <p class="lead">{{ pkg['description'] }}</p>
+
+        <h2 class="mt">What's Included</h2>
+        <ul class="highlight-list">
+            {% for h in highlights %}
+            <li>✅ {{ h }}</li>
+            {% endfor %}
+        </ul>
+
+        <div class="info-cards">
+            <div class="info-card"><span>💰 Price</span><strong>₹{{ '{:,}'.format(pkg['price']) }}</strong></div>
+            <div class="info-card"><span>⏱ Duration</span><strong>{{ pkg['duration'] }}</strong></div>
+            <div class="info-card"><span>⭐ Rating</span><strong>{{ pkg['rating'] }} / 5</strong></div>
+            <div class="info-card"><span>🧭 Route</span><strong>{{ pkg['route'] }}</strong></div>
+        </div>
+    </div>
+
+    <aside class="booking-box">
+        <h3>Enquire / Book</h3>
+        <p class="price-big">₹{{ '{:,}'.format(pkg['price']) }} <small>/ person</small></p>
+        <form method="post" action="{{ url_for('package_detail', slug=pkg['slug']) }}">
+            <label>Full Name
+                <input type="text" name="name" required value="{{ current_user.name or '' }}">
+            </label>
+            <label>Email
+                <input type="email" name="email" required placeholder="you@email.com">
+            </label>
+            <label>Phone
+                <input type="tel" name="phone" placeholder="+91 ...">
+            </label>
+            <div class="two-col">
+                <label>Start Date
+                    <input type="date" name="travel_date">
+                </label>
+                <label>Travellers
+                    <input type="number" name="guests" min="1" value="2">
+                </label>
+            </div>
+            <label>Message
+                <textarea name="message" rows="3" placeholder="Any special requests?"></textarea>
+            </label>
+            <button type="submit" class="btn btn-full">Submit Enquiry</button>
+        </form>
+    </aside>
+</section>
+{% endblock %}

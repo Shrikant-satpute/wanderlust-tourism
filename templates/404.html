@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Not Found — Wanderlust{% endblock %}
+
+{% block content %}
+<section class="empty" style="padding:120px 20px;">
+    <h1 style="font-size:4rem;margin:0;">404</h1>
+    <h3>This destination doesn't exist.</h3>
+    <p>Maybe it's still undiscovered. Let's get you back on track.</p>
+    <a href="{{ url_for('home') }}" class="btn btn-outline">Back Home</a>
+</section>
+{% endblock %}

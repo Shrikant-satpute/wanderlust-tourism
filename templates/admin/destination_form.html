@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if dest else 'Add' }} Destination — Admin{% endblock %}
+
+{% block content %}
+<section class="page-head admin-head">
+    <h1>{{ 'Edit' if dest else 'Add' }} Destination</h1>
+</section>
+
+<section class="section narrow">
+    <form method="post" class="admin-form">
+        <label>Name
+            <input type="text" name="name" required value="{{ dest['name'] if dest else '' }}">
+        </label>
+        <div class="two-col">
+            <label>Category
+                <select name="category" required>
+                    {% for c in categories %}
+                    <option value="{{ c['name'] }}" {{ 'selected' if dest and dest['category'] == c['name'] }}>{{ c['name'] }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>Location
+                <input type="text" name="location" required value="{{ dest['location'] if dest else '' }}">
+            </label>
+        </div>
+        <div class="two-col">
+            <label>Price (₹)
+                <input type="number" name="price" min="0" value="{{ dest['price'] if dest else 15000 }}">
+            </label>
+            <label>Duration
+                <input type="text" name="duration" value="{{ dest['duration'] if dest else '3 Days / 2 Nights' }}">
+            </label>
+        </div>
+        <div class="two-col">
+            <label>Rating
+                <input type="number" name="rating" step="0.1" min="0" max="5" value="{{ dest['rating'] if dest else 4.5 }}">
+            </label>
+            <label>Image filename
+                <input type="text" name="image" value="{{ dest['image'] if dest else 'placeholder.jpg' }}" placeholder="e.g. goa.jpg">
+            </label>
+        </div>
+        <label>Short description
+            <input type="text" name="short_description" value="{{ dest['short_description'] if dest else '' }}">
+        </label>
+        <label>Long description
+            <textarea name="long_description" rows="4">{{ dest['long_description'] if dest else '' }}</textarea>
+        </label>
+        <label class="checkbox">
+            <input type="checkbox" name="featured" {{ 'checked' if dest and dest['featured'] }}> Show as featured on home page
+        </label>
+        <div class="admin-bar">
+            <a href="{{ url_for('admin_destinations') }}" class="btn btn-outline btn-sm">Cancel</a>
+            <button type="submit" class="btn">{{ 'Save Changes' if dest else 'Add Destination' }}</button>
+        </div>
+    </form>
+</section>
+{% endblock %}
